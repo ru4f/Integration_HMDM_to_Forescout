@@ -1,0 +1,12 @@
+# Antigravity/Agent config
+.agents/
+
+# IDE/OS files
+.DS_Store
+.idea/
+.vscode/
+*.suo
+*.ntvsca
+*.njsproj
+*.sln
+*.swp
