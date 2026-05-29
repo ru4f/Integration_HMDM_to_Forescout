@@ -66,8 +66,9 @@ try:
             method="POST"
         )
 
-        if "ssl_context" in dir():
-            search_resp = urllib.request.urlopen(search_req, context=ssl_context)
+        ssl_ctx = globals().get("ssl_context")
+        if ssl_ctx is not None:
+            search_resp = urllib.request.urlopen(search_req, context=ssl_ctx)
         else:
             search_resp = urllib.request.urlopen(search_req)
 
@@ -147,8 +148,9 @@ try:
                             method="POST"
                         )
 
-                        if "ssl_context" in dir():
-                            send_resp = urllib.request.urlopen(send_req, context=ssl_context)
+                        ssl_ctx = globals().get("ssl_context")
+                        if ssl_ctx is not None:
+                            send_resp = urllib.request.urlopen(send_req, context=ssl_ctx)
                         else:
                             send_resp = urllib.request.urlopen(send_req)
 

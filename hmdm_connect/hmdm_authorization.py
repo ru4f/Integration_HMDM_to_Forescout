@@ -15,6 +15,14 @@ import json
 import urllib.request
 import logging
 
+# Fallback for manual testing outside Forescout
+if "params" not in globals():
+    params = {
+        "connect_hmdm_url": "http://10.10.10.200:8080",
+        "connect_hmdm_username": "admin",
+        "connect_hmdm_password": "YOUR_PASSWORD_HERE"
+    }
+
 # CONFIGURATION
 url = params.get("connect_hmdm_url")             # HMDM Server URL
 username = params.get("connect_hmdm_username")    # HMDM Username
@@ -50,8 +58,9 @@ try:
         )
 
         # Use ssl_context if available (for certificate validation in Forescout)
-        if "ssl_context" in dir():
-            resp = urllib.request.urlopen(req, context=ssl_context)
+        ssl_ctx = globals().get("ssl_context")
+        if ssl_ctx is not None:
+            resp = urllib.request.urlopen(req, context=ssl_ctx)
         else:
             resp = urllib.request.urlopen(req)
 
